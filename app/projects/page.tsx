@@ -53,7 +53,9 @@ async function ProjectsContent() {
         <ul>
           {projects.map((project) => (
             <li key={project.id}>
-              <h2>{project.title}</h2>
+              <a href={`/projects/${project.id}`}>
+                {project.title}
+              </a>
               <p>{project.category} · {project.city}</p>
               <p>{project.description}</p>
               <p>

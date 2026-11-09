@@ -37,6 +37,8 @@ export default function NewProjectPage() {
   });
 
   const [resources, setResources] = useState<Resource[]>([]);
+  const [skills, setSkills] = useState<string[]>([]);
+
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -65,6 +67,19 @@ export default function NewProjectPage() {
     setResources((prev) => prev.filter((_, i) => i !== index));
   }
 
+  function addSkill() {
+    setSkills((prev) => [...prev, ""]);
+  }
+
+  function updateSkill(index: number, value: string) {
+    setSkills((prev) => prev.map((skill, i) => (i === index ? value : skill)));
+  }
+
+  function removeSkill(index: number) {
+    setSkills((prev) => prev.filter((_, i) => i !== index));
+  }
+
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
@@ -90,7 +105,14 @@ export default function NewProjectPage() {
                 ? undefined
                 : Number(resource.quantity),
           })),
-        skills: [],
+        skills: [
+          ...new Map(
+            skills
+              .map((skill) => skill.trim())
+              .filter(Boolean)
+              .map((skill) => [skill.toLowerCase(), skill])
+          ).values(),
+        ],
       };
 
       const response = await fetch("/api/projects", {
@@ -312,6 +334,38 @@ export default function NewProjectPage() {
         </section>
 
         {error && <p role="alert">{error}</p>}
+        
+        <hr />
+
+        <section>
+          <h2>Skills yang Dibutuhkan</h2>
+          <p>
+            Tambahkan kemampuan yang diperlukan untuk menjalankan proyek.
+          </p>
+
+          {skills.map((skill, index) => (
+            <div key={index}>
+              <label>Skill {index + 1}</label>
+
+              <input
+                value={skill}
+                onChange={(e) => updateSkill(index, e.target.value)}
+                placeholder="Contoh: Public Speaking"
+              />
+
+              <button
+                type="button"
+                onClick={() => removeSkill(index)}
+              >
+                Hapus
+              </button>
+            </div>
+          ))}
+
+          <button type="button" onClick={addSkill}>
+            + Tambah skill
+          </button>
+        </section>
 
         <button type="submit" disabled={loading}>
           {loading ? "Menyimpan..." : "Simpan Proyek"}
