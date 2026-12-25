@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import GoogleSignInButton from "@/components/auth/google-sign-in-button";
 
 export default function RegisterPage() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,13 +53,13 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-neutral-50 flex items-center justify-center px-4 py-12">
-      <main className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-8 shadow-xs space-y-6">
+      <main className="w-full max-w-lg rounded-2xl bg-white p-8 shadow-sm space-y-6">
         <div className="space-y-1 text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-red-600 text-sm font-bold text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-sm font-bold text-white shadow-xs">
               TM
             </span>
-            <span className="text-lg font-bold text-neutral-900">
+            <span className="text-xl font-bold text-neutral-900">
               Temu<span className="text-red-600">Mitra</span>
             </span>
           </Link>
@@ -67,6 +69,16 @@ export default function RegisterPage() {
           <p className="text-sm text-neutral-600">
             Satu akun untuk satu organisasi mahasiswa.
           </p>
+        </div>
+
+        <GoogleSignInButton label="Daftar dengan Google" />
+
+        <div className="relative flex items-center">
+          <div className="flex-grow border-t border-neutral-200" />
+          <span className="mx-3 shrink-0 text-xs text-neutral-400">
+            atau daftar dengan email
+          </span>
+          <div className="flex-grow border-t border-neutral-200" />
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -83,6 +95,7 @@ export default function RegisterPage() {
               required
               minLength={2}
               maxLength={100}
+              placeholder="Contoh: BEM Fakultas Ilmu Komputer"
               className={inputClass}
             />
           </div>
@@ -98,6 +111,8 @@ export default function RegisterPage() {
               id="email"
               name="email"
               type="email"
+              autoComplete="email"
+              placeholder="organisasi@kampus.ac.id"
               required
               className={inputClass}
             />
@@ -110,15 +125,25 @@ export default function RegisterPage() {
             >
               Password (minimal 8 karakter)
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              minLength={8}
-              maxLength={72}
-              required
-              className={inputClass}
-            />
+            <div className="relative">
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                minLength={8}
+                maxLength={72}
+                required
+                className={`${inputClass} pr-16`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-neutral-500 hover:text-neutral-800"
+              >
+                {showPassword ? "Tutup" : "Lihat"}
+              </button>
+            </div>
           </div>
 
           <div>
@@ -132,7 +157,8 @@ export default function RegisterPage() {
               id="description"
               name="description"
               maxLength={500}
-              rows={3}
+              rows={2}
+              placeholder="Fokus kegiatan sosial organisasi Anda..."
               className={inputClass}
             />
           </div>
@@ -151,6 +177,7 @@ export default function RegisterPage() {
                 required
                 minLength={2}
                 maxLength={100}
+                placeholder="Contoh: Kota Bogor"
                 className={inputClass}
               />
             </div>
@@ -166,6 +193,7 @@ export default function RegisterPage() {
                 id="district"
                 name="district"
                 maxLength={100}
+                placeholder="Contoh: Bogor Barat"
                 className={inputClass}
               />
             </div>
@@ -174,7 +202,7 @@ export default function RegisterPage() {
           {error && (
             <p
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+              className="rounded-lg bg-red-50 p-3 text-sm text-red-700"
             >
               {error}
             </p>

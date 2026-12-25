@@ -38,3 +38,31 @@ export const registerSchema = z.object({
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
+
+export const onboardingSchema = z.object({
+  organizationName: z
+    .string()
+    .trim()
+    .min(2, "Nama organisasi minimal 2 karakter")
+    .max(100, "Nama organisasi maksimal 100 karakter"),
+
+  description: z
+    .string()
+    .trim()
+    .max(500, "Deskripsi maksimal 500 karakter")
+    .optional(),
+
+  city: z
+    .string()
+    .trim()
+    .min(2, "Kota/kabupaten wajib diisi")
+    .max(100),
+
+  district: z
+    .string()
+    .trim()
+    .max(100)
+    .optional(),
+});
+
+export type OnboardingInput = z.infer<typeof onboardingSchema>;

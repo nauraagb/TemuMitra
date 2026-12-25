@@ -119,6 +119,7 @@ npm run test:e2e
    - `DATABASE_URL`: Connection string PostgreSQL Supabase (gunakan Supavisor pooler port `6543`/`5432` sesuai kebutuhan).
    - `NEXTAUTH_SECRET`: Secret acak baru khusus production (minimal 32 karakter).
    - `NEXTAUTH_URL`: URL HTTPS production Vercel Anda (misalnya `https://temumitra.vercel.app`).
+   - `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET`: (Opsional, untuk Login dengan Google) dari Google Cloud Console dengan Authorized Redirect URI `https://<domain-vercel-anda>/api/auth/callback/google` (dan `http://localhost:3000/api/auth/callback/google` untuk lokal).
    - `GEMINI_API_KEY`: API key Google AI Studio (server-only).
 4. **Deploy & Verifikasi**
    - Klik **Deploy**, lalu uji alur registrasi, login, buat proyek, matching, favorit, outreach, dan dashboard di domain HTTPS production.

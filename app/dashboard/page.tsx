@@ -12,8 +12,12 @@ async function DashboardContent() {
 
   const session = await getServerSession(authOptions);
 
-  if (!session?.user?.organizationId) {
+  if (!session?.user?.id) {
     redirect("/login");
+  }
+
+  if (!session.user.organizationId) {
+    redirect("/onboarding");
   }
 
   const stats = await getDashboardStats(session.user.organizationId);
