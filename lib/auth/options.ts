@@ -77,14 +77,18 @@ export const authOptions: NextAuthOptions = {
           return false;
         }
 
-        await prisma.user.upsert({
-          where: { email },
-          update: {},
-          create: {
-            email,
-            passwordHash: null,
-          },
-        });
+        try {
+          await prisma.user.upsert({
+            where: { email },
+            update: {},
+            create: {
+              email,
+              passwordHash: null,
+            },
+          });
+        } catch {
+          return "/login?error=OAuthSignin";
+        }
       }
 
       return true;
@@ -140,5 +144,6 @@ export const authOptions: NextAuthOptions = {
 
   pages: {
     signIn: "/login",
+    error: "/login",
   },
 };
