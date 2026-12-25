@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -14,9 +13,7 @@ export default function DeleteProjectButton({ projectId }: Props) {
   const [error, setError] = useState("");
 
   async function handleDelete() {
-    const confirmed = window.confirm(
-      "Yakin ingin menghapus project ini?"
-    );
+    const confirmed = window.confirm("Yakin ingin menghapus project ini?");
 
     if (!confirmed) return;
 
@@ -37,25 +34,28 @@ export default function DeleteProjectButton({ projectId }: Props) {
       router.push("/projects");
       router.refresh();
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan."
-      );
+      setError(err instanceof Error ? err.message : "Terjadi kesalahan.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div>
+    <div className="inline-flex flex-col items-end gap-1">
       <button
         type="button"
         onClick={handleDelete}
         disabled={loading}
+        className="rounded-lg border border-red-300 bg-white px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 transition-colors disabled:opacity-50"
       >
         {loading ? "Menghapus..." : "Hapus Project"}
       </button>
 
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-red-700">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

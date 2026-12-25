@@ -1,24 +1,29 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 import { authOptions } from "@/lib/auth/options";
-import { SignOutButton } from "@/components/auth/sign-out-button";
+import { getDashboardStats } from "@/lib/dashboard/dashboard-service";
+import DashboardView from "@/components/dashboard/dashboard-view";
 
 async function DashboardContent() {
+  await connection();
+
   const session = await getServerSession(authOptions);
 
-  if (!session?.user) {
+  if (!session?.user?.organizationId) {
     redirect("/login");
   }
 
+  const stats = await getDashboardStats(session.user.organizationId);
+
   return (
-    <main>
-      <h1>Dashboard TemuMitra</h1>
-      <p>Selamat datang, {session.user.organizationName}!</p>
-      <p>Email: {session.user.email}</p>
-      <SignOutButton />
-    </main>
+    <DashboardView
+      organizationName={session.user.organizationName ?? "Organisasi"}
+      email={session.user.email ?? ""}
+      stats={stats}
+    />
   );
 }
 

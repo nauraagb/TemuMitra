@@ -191,19 +191,21 @@ model ProjectSkill {
 }
 
 model Match {
-  id            String        @id @default(cuid())
-  projectId     String
-  project       Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
-  institutionId String
-  institution   Institution   @relation(fields: [institutionId], references: [id], onDelete: Cascade)
-  totalScore    Float?
-  completeness  Float
-  status        MatchStatus
-  factors       MatchFactor[]
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id               String        @id @default(cuid())
+  projectId        String
+  project          Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  institutionId    String
+  institution      Institution   @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  totalScore       Float?
+  completeness     Float
+  status           MatchStatus
+  factors          MatchFactor[]
+  algorithmVersion String        @default("1.0.0")
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
 
   @@unique([projectId, institutionId])
+  @@index([projectId])
   @@index([projectId, totalScore])
 }
 
@@ -226,6 +228,7 @@ model SavedInstitution {
   createdAt      DateTime            @default(now())
 
   @@unique([organizationId, institutionId])
+  @@index([organizationId])
 }
 
 model OutreachActivity {
@@ -233,15 +236,18 @@ model OutreachActivity {
   organizationId String
   organization   StudentOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   projectId      String
-  project        Project             @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  project        Project             @relation(fields: [projectId], references: [id], onDelete: Restrict)
   institutionId  String
-  institution    Institution         @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  institution    Institution         @relation(fields: [institutionId], references: [id], onDelete: Restrict)
   status         OutreachStatus
   note           String?
   followUpDate   DateTime?
+  occurredAt     DateTime            @default(now())
   createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @default(now()) @updatedAt
 
   @@index([organizationId, createdAt])
+  @@index([organizationId, projectId, institutionId])
 }
 
 model AIProcessingLog {

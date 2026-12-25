@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth/options";
 import { InstitutionType } from "@/app/generated/prisma/client";
 import { prisma } from "@/lib/db/prisma";
 
 const institutionTypes = Object.values(InstitutionType);
 
 export async function GET(request: NextRequest) {
-    const params =request.nextUrl.searchParams;
+    const session = await getServerSession(authOptions);
+
+    if (!session?.user?.organizationId) {
+        return NextResponse.json(
+            { error: "Kamu harus login terlebih dahulu." },
+            { status: 401 }
+        );
+    }
+
+    const params = request.nextUrl.searchParams;
 
     const q = params.get("q")?.trim();
     const type = params.get("type");

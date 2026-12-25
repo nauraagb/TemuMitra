@@ -244,7 +244,7 @@ async function main() {
       },
       create: {
         ...data,
-        source: "Data simulasi internal TemuMitra — bukan institusi nyata",
+        source: "Data simulasi internal TemuMitra, bukan institusi nyata",
         checkedAt: new Date("2026-10-01T00:00:00Z"),
         needs: {
           create: needs.map((need) => ({

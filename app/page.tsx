@@ -1,67 +1,103 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="min-h-screen bg-white text-neutral-900 flex flex-col">
+      <header className="border-b border-neutral-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-8 py-4">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-sm font-bold text-white">
+              TM
+            </span>
+            <span className="text-xl font-bold tracking-tight">
+              Temu<span className="text-red-600">Mitra</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-50 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Masuk
+            </Link>
+            <Link
+              href="/register"
+              className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              Daftar Organisasi
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      <main className="mx-auto flex-1 max-w-7xl px-6 sm:px-8 py-16 space-y-14">
+        <section className="max-w-3xl space-y-6">
+          <span className="inline-block rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700">
+            Kolaborasi Sosial Mahasiswa · Kota &amp; Kabupaten Bogor
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-neutral-900">
+            Hubungkan Program Kerja Organisasimu dengan{" "}
+            <span className="text-red-600">Institusi Sosial Mitra</span> yang
+            Tepat.
+          </h1>
+          <p className="text-lg text-neutral-600 leading-relaxed">
+            TemuMitra membantu organisasi mahasiswa mencocokkan program kerja
+            sosial dengan kebutuhan panti asuhan, sekolah, yayasan, dan
+            komunitas secara transparan berbasis aturan.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link
+              href="/register"
+              className="rounded-lg bg-red-600 px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-red-700 transition-colors"
+            >
+              Mulai Daftarkan Organisasi
+            </Link>
+            <Link
+              href="/login"
+              className="rounded-lg border border-red-200 bg-red-50 px-6 py-3 text-sm font-semibold text-red-700 hover:bg-red-100 transition-colors"
+            >
+              Masuk ke Dashboard
+            </Link>
+          </div>
+        </section>
+
+        <section className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-xl border border-neutral-200 bg-white p-5 space-y-2 shadow-xs">
+            <div className="h-1.5 w-10 rounded-full bg-red-600" />
+            <h2 className="font-semibold text-neutral-900">
+              Pencocokan Transparan
+            </h2>
+            <p className="text-sm text-neutral-600">
+              Skor kecocokan 100% berbasis aturan dari relevansi kebutuhan,
+              sumber daya, lokasi, jadwal, dan anggaran.
+            </p>
+          </div>
+          <div className="rounded-xl border border-neutral-200 bg-white p-5 space-y-2 shadow-xs">
+            <div className="h-1.5 w-10 rounded-full bg-red-600" />
+            <h2 className="font-semibold text-neutral-900">
+              Riwayat Outreach Rapi
+            </h2>
+            <p className="text-sm text-neutral-600">
+              Simpan institusi favorit dan catat perkembangan komunikasi per
+              program kerja tanpa kehilangan riwayat.
+            </p>
+          </div>
+          <div className="rounded-xl border border-neutral-200 bg-white p-5 space-y-2 shadow-xs">
+            <div className="h-1.5 w-10 rounded-full bg-red-600" />
+            <h2 className="font-semibold text-neutral-900">
+              Bantu Isi Form dengan AI
+            </h2>
+            <p className="text-sm text-neutral-600">
+              Ubah deskripsi proker natural menjadi draf terstruktur yang tetap
+              Anda tinjau dan konfirmasi sendiri.
+            </p>
+          </div>
+        </section>
+
+        <div className="rounded-xl border border-red-200 bg-red-50/60 p-4 text-xs text-red-900">
+          <strong>Catatan Simulasi:</strong> Seluruh data institusi yang tampil
+          di TemuMitra saat ini merupakan data dummy fiktif untuk keperluan
+          simulasi dan portfolio.
         </div>
       </main>
     </div>
