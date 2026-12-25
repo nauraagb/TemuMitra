@@ -98,3 +98,27 @@ npm test
 npm run build
 npm run test:e2e
 ```
+
+---
+
+## Deployment ke Vercel + Supabase
+
+1. **Siapkan Database Supabase Production**
+   - Jalankan migrasi ke database production dengan perintah (JANGAN gunakan `migrate dev` untuk production):
+     ```bash
+     npx prisma migrate deploy
+     ```
+   - (Opsional) Seed data simulasi demo:
+     ```bash
+     npx tsx prisma/seed.ts
+     ```
+2. **Import Proyek di Vercel**
+   - Buka [vercel.com](https://vercel.com) -> **Add New Project** -> pilih repositori `TemuMitra`.
+   - Build command default (`npm run build`) sudah otomatis menjalankan `prisma generate && next build`, dan `.npmrc` sudah mengaktifkan `legacy-peer-deps=true`.
+3. **Atur Environment Variables di Vercel**
+   - `DATABASE_URL`: Connection string PostgreSQL Supabase (gunakan Supavisor pooler port `6543`/`5432` sesuai kebutuhan).
+   - `NEXTAUTH_SECRET`: Secret acak baru khusus production (minimal 32 karakter).
+   - `NEXTAUTH_URL`: URL HTTPS production Vercel Anda (misalnya `https://temumitra.vercel.app`).
+   - `GEMINI_API_KEY`: API key Google AI Studio (server-only).
+4. **Deploy & Verifikasi**
+   - Klik **Deploy**, lalu uji alur registrasi, login, buat proyek, matching, favorit, outreach, dan dashboard di domain HTTPS production.
